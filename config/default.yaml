@@ -1,0 +1,85 @@
+# Smart Office Assistant - configuration par defaut.
+# Tous les seuils sont INDICATIFS (reperes ergonomiques courants) et doivent
+# etre calibres sur vos videos de test. Voir docs/THRESHOLDS.md.
+
+video:
+  max_width: 640            # redimensionne les frames plus larges (performance)
+  webcam_fallback_fps: 30
+
+detection:
+  model_path: models/yolov8n.pt
+  confidence: 0.40
+  imgsz: 480                # taille d'inference (480 = plus rapide que 640)
+  device: null              # null = auto (CUDA si dispo), "cpu", "cuda:0", "mps"
+
+tracking:
+  activation_threshold: 0.40   # confiance min pour demarrer un track
+  lost_track_buffer: 30        # frames de tolerance avant de perdre un ID
+  matching_threshold: 0.80
+  minimum_consecutive_frames: 2
+  trail_length: 40             # points de trajectoire conserves par ID
+
+pose:
+  model_path: models/pose_landmarker_lite.task
+  every_n_frames: 3            # la pose est recalculee toutes les N frames par personne
+  crop_margin: 0.15            # marge autour de la bbox (fraction)
+  min_visibility: 0.50         # un landmark sous ce seuil est ignore
+  min_detection_confidence: 0.50
+  min_presence_confidence: 0.50
+  min_tracking_confidence: 0.50
+
+view:
+  # Rapport largeur d'epaules / longueur du tronc (hanches visibles)
+  front_ratio_min: 0.60
+  profile_ratio_max: 0.35
+  # Rapport largeur d'epaules / hauteur bbox (haut du corps seul, hanches masquees)
+  upper_body_front_ratio_min: 0.40
+  upper_body_profile_ratio_max: 0.25
+
+# Seuils en degres : valeur <= ok -> Correcte ; <= warning -> Attention ; sinon Mauvaise
+posture_thresholds:
+  trunk_angle:       {ok: 10.0, warning: 20.0}
+  head_forward_angle: {ok: 20.0, warning: 30.0}
+  shoulder_tilt:     {ok: 3.0,  warning: 6.0}
+  head_tilt:         {ok: 5.0,  warning: 10.0}
+
+smoothing:
+  ema_alpha: 0.30              # 0 < alpha <= 1 ; plus petit = plus lisse
+  metric_hold_seconds: 1.0     # duree pendant laquelle une mesure manquante est conservee
+  min_state_seconds: 2.0       # un changement d'etat doit persister N secondes
+
+# --- Phase 3 : activite, score, recommandations, alertes ---
+activity:
+  motion_window_seconds: 2.0   # fenetre d'analyse du mouvement
+  motion_threshold: 0.04       # etendue du mouvement (fraction de la hauteur du corps) sous laquelle la personne est consideree immobile
+  idle_min_seconds: 120        # immobilite prolongee : signalee comme indicateur a surveiller (pas comme fatigue)
+  sitting_thigh_ratio: 0.5     # (genou_y - hanche_y)/tronc ; en dessous -> assis
+  sitting_bbox_aspect: 1.5     # repli sans hanches/genoux : hauteur/largeur bbox ; en dessous -> assis
+  break_min_seconds: 60        # temps hors position assise comptant comme une pause
+  state_min_seconds: 2.0
+  max_gap_seconds: 1.0
+
+scoring:
+  window_seconds: 120          # fenetre glissante du score de qualite posturale
+  weights:                     # renormalises si une composante est indisponible
+    posture_quality: 0.40
+    bad_duration: 0.25
+    sedentary: 0.20
+    movement: 0.15
+  warning_weight: 0.5          # poids d'un instant "Attention" dans la qualite posturale
+  bad_grace_seconds: 10        # mauvaise posture tolere sans penalite
+  bad_max_seconds: 300         # duree continue de mauvaise posture donnant 0
+  sitting_soft_minutes: 30     # assis continu sans penalite
+  sitting_hard_minutes: 90     # assis continu donnant 0
+  idle_soft_seconds: 120
+  idle_hard_seconds: 600
+
+recommendations:
+  issue_min_seconds: 60        # un probleme postural doit persister N secondes avant conseil
+  pause_after_minutes: 45      # rappel de pause
+  low_score_threshold: 50
+  low_score_min_seconds: 60
+
+alerts:
+  cooldown_seconds: 300        # delai avant de re-notifier la meme regle
+  break_cooldown_seconds: 900

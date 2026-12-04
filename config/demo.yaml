@@ -1,0 +1,22 @@
+# Configuration de DEMONSTRATION : seuils temporels raccourcis pour voir les
+# alertes en quelques secondes. A ne pas utiliser pour une evaluation reelle.
+# Usage : python scripts/run_cli_demo.py --config config/demo.yaml ...
+#         ou variable d'environnement SMART_OFFICE_CONFIG=config/demo.yaml pour le backend.
+activity:
+  idle_min_seconds: 10
+  break_min_seconds: 10
+scoring:
+  window_seconds: 30
+  bad_grace_seconds: 3
+  bad_max_seconds: 30
+  sitting_soft_minutes: 1
+  sitting_hard_minutes: 3
+  idle_soft_seconds: 10
+  idle_hard_seconds: 60
+recommendations:
+  issue_min_seconds: 5
+  pause_after_minutes: 1
+  low_score_min_seconds: 10
+alerts:
+  cooldown_seconds: 30
+  break_cooldown_seconds: 60

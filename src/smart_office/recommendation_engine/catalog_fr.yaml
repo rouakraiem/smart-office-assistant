@@ -1,0 +1,29 @@
+# Catalogue des conseils (francais). Formulation ergonomique, jamais medicale.
+head_forward:
+  category: posture
+  title: "Tête projetée vers l'avant"
+  message: "Votre tête semble avancée par rapport aux épaules. Rapprochez l'écran, placez son bord supérieur à hauteur des yeux et rentrez légèrement le menton."
+trunk_lean:
+  category: posture
+  title: "Buste incliné"
+  message: "Votre buste semble penché. Reculez le bassin au fond de l'assise, appuyez le dos sur le dossier et réglez la hauteur de l'assise."
+shoulders_uneven:
+  category: posture
+  title: "Épaules déséquilibrées"
+  message: "Une épaule semble plus haute que l'autre. Relâchez les épaules, vérifiez la hauteur des accoudoirs et la position de la souris."
+head_tilted:
+  category: posture
+  title: "Tête inclinée sur le côté"
+  message: "Votre tête semble inclinée latéralement. Centrez l'écran face à vous et vérifiez que vos documents ne sont pas décalés."
+prolonged_sitting:
+  category: break
+  title: "Pause recommandée"
+  message: "Vous êtes assis depuis longtemps. Levez-vous, marchez ou étirez-vous quelques minutes."
+prolonged_idle:
+  category: activity
+  title: "Peu de mouvement détecté"
+  message: "Très peu de mouvement détecté depuis un moment. Un petit changement de position ou quelques mouvements d'étirement peuvent être utiles."
+low_score:
+  category: score
+  title: "Score ergonomique faible"
+  message: "Votre score ergonomique est bas depuis un moment. Corrigez votre posture et pensez à faire une courte pause."

@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+.venv*/
+env/
+venv/
+models/*
+!models/.gitkeep
+outputs/
+*.egg-info/
+.pytest_cache/
+node_modules/
