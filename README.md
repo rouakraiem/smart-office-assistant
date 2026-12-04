@@ -482,6 +482,5 @@ smart-office-assistant/
 
 ## Licence et auteur
 
-Projet réalisé par **<Roua Kraiem & Naoures Khalifa>** — dans le cadre d'un portfolio.
-
+Projet réalisé par **<Roua Kraiem & Naoures Khalifa>**
 
