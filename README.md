@@ -482,7 +482,6 @@ smart-office-assistant/
 
 ## Licence et auteur
 
-Projet réalisé par **<votre nom / pseudo GitHub>** — dans le cadre d'un portfolio.
+Projet réalisé par **<Roua Kraiem & Naoures Khalifa>** — dans le cadre d'un portfolio.
 
-<!-- Ajoutez un fichier LICENSE (par ex. MIT) et mettez à jour cette section si vous souhaitez préciser
-     les conditions d'utilisation. -->
+
